@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Tire Wear</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Inspección Aro 63</h1>
+    
+    <div class="input-group">
+        <label>Medida Original (OTRI mm)</label>
+        <input type="number" id="medidaFabrica" value="100" step="0.1">
+    </div>
+
+    <div class="input-group">
+        <label>Cocada Izquierda (mm)</label>
+        <input type="number" id="ingresoMedidaIzquierda" placeholder="Ej: 85.5" step="0.1">
+    </div>
+
+    <div class="input-group">
+        <label>Cocada Derecha (mm)</label>
+        <input type="number" id="ingresoMedidaDerecha" placeholder="Ej: 84.2" step="0.1">
+    </div>
+
+    <button onclick="comenzarMedidas()">GENERAR REPORTE</button>
+    
+    <p class="footer-note">Cálculo de desgaste para neumáticos de movimiento de tierras.</p>
+</div>
+
+<script>
+    function comenzarMedidas() {
+        // Obtenemos valores
+        let mIzquierda = Number(document.getElementById("ingresoMedidaIzquierda").value);
+        let mDerecha = Number(document.getElementById("ingresoMedidaDerecha").value);
+        let mFabrica = Number(document.getElementById("medidaFabrica").value);
+
+        // Validamos que se hayan ingresado datos
+        if (mIzquierda <= 0 || mDerecha <= 0) {
+            alert("Por favor, ingrese medidas válidas.");
+            return;
+        }
+
+        // Cálculos
+        let cocadaPromedio = (mIzquierda + mDerecha) / 2;
+        let mmDesgastados = mFabrica - cocadaPromedio;
+        let porcDesgaste = (mmDesgastados / mFabrica) * 100;
+        let vidaRestante = 100 - porcDesgaste;
+
+        // Resultado con formato
+        alert(
+            "📋 REPORTE DE NEUMÁTICO OTR\n" +
+            "----------------------------------\n" +
+            "• Promedio Actual: " + cocadaPromedio.toFixed(2) + " mm\n" +
+            "• mm Desgastados: " + mmDesgastados.toFixed(2) + " mm\n\n" +
+            "📊 ESTADO:\n" +
+            "• DESGASTE EFECTUADO: " + porcDesgaste.toFixed(1) + "%\n" +
+            "• VIDA ÚTIL RESTANTE: " + vidaRestante.toFixed(1) + "%"
+        );
+    }
+</script>
+
+</body>
+<!-- <body>
+    <h1>Medición de cocada y porcentaje de desgaste.</h1>
+    <p>Elige una medida y marca</p>
+    <select name="medidas" id="medidaTire">
+        <option value="brigestone">BRIGESTONE 59/80R63</option>
+        <option value="michelin">MICHEIN 59/80R63</option>
+        <option value="brigestone">BRIGESTONE 53/80R63</option>
+        <option value="michelin">MICHELIN 53/80R63</option>
+    </select>
+    <p>Medida lado izquierda</p>
+    <input type="number" id="ingresoMedidaIzquierda">
+    <p>Medida lado derecha</p>
+    <input type="number" id="ingresoMedidaDerecha">
+    <button onclick="comenzarMedidas()">Calcular</button>
+
+    <script>
+        function comenzarMedidas() {
+            let elementoLlantaElegida = document.getElementById("llantaElegida")
+            let elementoMedidaIzquierda = document.getElementById("ingresoMedidaIzquierda");
+            let elementoMedidaDerecha = document.getElementById("ingresoMedidaDerecha");
+            let valorIzquierda = +elementoMedidaIzquierda.value;
+            let valorDerecha = +elementoMedidaDerecha.value;
+            let division = 2;
+            let cocadaReal;
+
+            cocadaReal = (valorIzquierda + valorDerecha) / division;
+            alert(cocadaReal);
+        }
+    </script>
+</body> -->
+</html>
